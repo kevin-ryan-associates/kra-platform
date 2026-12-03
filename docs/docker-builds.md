@@ -226,7 +226,58 @@ All responses include hardened headers:
 | `X-Content-Type-Options` | `nosniff` | Prevents MIME type sniffing |
 | `X-Frame-Options` | `DENY` | Prevents clickjacking via iframes |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | Limits referrer information leakage |
+| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` | Forces HTTPS for a year, including subdomains (RFC 6797) |
+| `Content-Security-Policy` (or `-Report-Only`) | per-site, see below | Allowlist for scripts, styles, fonts, images, and fetch endpoints |
 | `server_tokens` | `off` | Hides the nginx version from response headers |
+
+#### The add_header inheritance trap
+
+A location block that declares **any** `add_header` directive **replaces** the
+inherited server-level set entirely — nginx does not merge them. Every location
+that sets `Cache-Control` (`/_next/static/`, the asset regex, `*.html`) therefore
+repeats the full security header set. Any future header must be added at **all
+three** spots (server level + each overriding location) or it silently vanishes on
+exactly the responses that matter.
+
+#### CSP strategy: enforce vs report-only
+
+The per-site decision (KRA-31) follows the inline-script inventory — a site with
+static, committed inline scripts can hash them and enforce; a site whose build
+generates inline scripts at build time cannot (hashes change every build):
+
+| Site | Mode | Why |
+|------|------|-----|
+| brand.kevinryan.io | Enforce | No inline scripts; inline `style=` attributes → `style-src 'unsafe-inline'` |
+| aiimmigrants.com | Enforce | One static inline script, hashed (`sha256-BE3I…`) |
+| distributedequity.org | Enforce | One static inline script, hashed (`sha256-XWyY…`) |
+| ai-native-engineer.io | Enforce | One `is:inline` bootstrap in `BookLayout.astro`, hashed from `dist/` (`sha256-hOHE…`); zero inline styles |
+| kevinryan.io | Report-Only | 13 Next.js RSC inline scripts per page, build-generated |
+| docs.kevinryan.io | Report-Only | Astro/Starlight inline scripts (accent map, view transitions), build-generated |
+
+All policies share the structural guardrails `object-src 'none';
+base-uri 'self'; frame-ancestors 'none'`, allow umami
+(`script-src`/`connect-src` include `https://analytics.kevinryan.io`), and allow
+Google Fonts on the sites that load them (`style-src …fonts.googleapis.com`,
+`font-src …fonts.gstatic.com` — aiimmigrants, distributedequity,
+ai-native-engineer via the `theme.css` `@import`).
+
+Report-Only violations currently surface only in the browser console — the
+platform has no CSP report collector. Enforcing CSP on kevinryan.io and
+docs.kevinryan.io (build-time script hashes or nonces) is tracked as follow-up
+work.
+
+#### Changing an enforced inline script
+
+The `sha256-…` values in the enforce-site policies are hashes of the **raw
+bytes between `<script>` and `</script>` in the built HTML** the browser
+receives (static sites: `public/index.html`; Astro sites: `dist/`). Chromium
+hashes those bytes exactly as they appear — no whitespace or newline stripping
+(verified empirically against headless Chromium via Playwright). If you edit a
+hashed inline script, recompute the hash and update the policy in **all three**
+header spots of that site's `nginx.conf`, or the browser will block the script.
+The gold-standard check is to load the site in a real browser and assert the
+inline script still runs (its DOM effects appear) with zero
+`securitypolicyviolation` events.
 
 ### Build Cache
 

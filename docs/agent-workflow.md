@@ -35,7 +35,7 @@ Skills are **procedural companions** to AGENTS.md: where a skill and AGENTS.md d
 
 ## Project Management — Plane
 
-Features and specifications are tracked in the **kra-platform-development** project in [Plane](https://app.plane.so/kevin-ryan-associates), accessed through the `plane` MCP server configured in the committed `.mcp.json` (remote Streamable HTTP, OAuth — tokens live in the OS keychain, never in this repo).
+Features and specifications are tracked in the **kra-platform-development** project in [Plane](https://app.plane.so/kevin-ryan-associates), accessed through the `plane` MCP server configured in the committed `.pi/mcp.json` (pi's project-level MCP config; remote Streamable HTTP, OAuth — tokens live in `~/.pi/agent/mcp-auth.json`, never in this repo).
 
 Every agent working in this repo follows the **ticket lifecycle**:
 

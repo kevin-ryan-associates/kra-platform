@@ -1,9 +1,9 @@
 ---
 name: "manage-plane-workitems"
 description: "Interact with the kra-platform-development Plane project for kra-platform — find spec/feature work items, file new work, and close the loop when done. Use for any Plane lookup, work item creation, or work item status update in this repo."
-version: 1.5
+version: 1.6
 created: "2026-09-23"
-updated: "2026-10-06"
+updated: "2026-12-03"
 ---
 
 ## When to Use
@@ -51,7 +51,9 @@ These rules are standing instructions from the repository owner and apply to **a
 
 ## Procedure
 
-1. Verify the server is live: `mcp({})` should show `plane` connected (30 tools, all prefixed `plane_`). If not listed, the session predates `.mcp.json` — ask the user to run `/reload`. If auth fails, the fix is `/mcp-auth plane` in the TUI — tokens are OAuth in the OS keychain, never in this repo.
+> In pi sessions the server's tools are called from codemode scripts as `tools.mcp__plane__<tool>(args)` — e.g. `tools.mcp__plane__workitem({ action: "list", project_id: PROJECT_ID })`. The `mcp({ tool: "plane_<tool>" })` examples below predate pi and map one-to-one: strip the `plane_` prefix, prepend `mcp__plane__`.
+
+1. Verify the server is live: `pi mcp list` (shell) should show `plane: connected` (33 tools); in an interactive session, codemode `searchTools("plane")` should list the `mcp__plane__*` tools. If not listed, the session predates `.pi/mcp.json` — ask the user to run `/reload`. If auth fails, the fix is `pi mcp login plane` (shell) or `/mcp-auth plane` in the TUI — tokens are OAuth in `~/.pi/agent/mcp-auth.json`, never in this repo.
 2. Find the project's work items: `mcp({ tool: "plane_workitem", args: { action: "list", project_id: PROJECT_ID } })`. Add `pql` for filtering (UUID-backed fields need UUIDs — resolve names first); call `plane_get_pql_reference` for PQL syntax. `action: "search"` with `query` searches the whole workspace.
 3. Read full scope before working: `mcp({ tool: "plane_workitem", args: { action: "retrieve_by_identifier", workitem_identifier: "KRA-NN" } })` — no `project_id` needed; the description is the source of truth for scope and acceptance criteria.
 4. Create a new work item: `mcp({ tool: "plane_workitem", args: { action: "create", project_id: PROJECT_ID, name: "...", description_stripped: "...", priority: "medium", estimate_point: POINT_UUID } })`. Mandatory fields and sizing:

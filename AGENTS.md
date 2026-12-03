@@ -273,7 +273,7 @@ Features and specifications for this workspace are tracked in the **kra-platform
 - Project: kra-platform-development — work item identifiers `KRA-NN`
 - Project ID: `98a0fada-1048-499b-a869-64c422fd26bb`
 
-Access is via the `plane` MCP server, configured in the committed `.mcp.json` (remote Streamable HTTP at `https://mcp.plane.so/http/mcp`, OAuth authentication — tokens live in the OS keychain, never in this repo). No secrets are committed.
+Access is via the `plane` MCP server, configured in the committed `.pi/mcp.json` (pi's project-level MCP config; remote Streamable HTTP at `https://mcp.plane.so/http/mcp`, OAuth authentication — tokens live in `~/.pi/agent/mcp-auth.json`, never in this repo). No secrets are committed.
 
 > **History:** migrated from Linear to Plane on 2026-09-23. All 11 Linear issues were migrated to Plane work items — the 9 open ones plus the two completed pre-migration (Linear KRA-74/KRA-76 → Plane KRA-11/KRA-12, state Done). Each carries a backlink to its Linear original, and the Plane/Linear numbers do **not** correspond (e.g. Linear KRA-81 → Plane KRA-10).
 > Linear (`https://linear.app/kevin-ryan-platform`) remains the read-only historical record. Disambiguate any `kra-NN` reference by date: before 2026-09-23 means the Linear issue, after means the Plane work item.

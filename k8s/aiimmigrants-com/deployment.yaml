@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: aiimmigrants-com
-          image: kevinryanacr.azurecr.io/aiimmigrants-com:b04e9db
+          image: kevinryanacr.azurecr.io/aiimmigrants-com:e222695
           ports:
             - containerPort: 8080
           livenessProbe:

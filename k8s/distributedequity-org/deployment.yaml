@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: distributedequity-org
-          image: kevinryanacr.azurecr.io/distributedequity-org:b04e9db
+          image: kevinryanacr.azurecr.io/distributedequity-org:e222695
           ports:
             - containerPort: 8080
           livenessProbe:

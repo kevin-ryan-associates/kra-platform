@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: ai-native-engineer-io
-          image: kevinryanacr.azurecr.io/ai-native-engineer-io:b9265b3
+          image: kevinryanacr.azurecr.io/ai-native-engineer-io:e222695
           ports:
             - containerPort: 8080
           livenessProbe:

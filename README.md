@@ -118,8 +118,7 @@ kevin-ryan-platform/
 │   ├── distributedequity-org/ # Static HTML
 │   └── ai-native-engineer-io/ # Static HTML
 ├── pnpm-workspace.yaml
-├── AGENTS.md                  # Agent rules and conventions
-└── CLAUDE.md                  # Claude Code instructions
+└── AGENTS.md                  # Agent rules and conventions
 ```
 
 ## Deployment

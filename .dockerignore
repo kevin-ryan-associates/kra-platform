@@ -2,7 +2,6 @@
 .github
 .adr
 .husky
-.tessl
 infra
 k8s
 **/node_modules

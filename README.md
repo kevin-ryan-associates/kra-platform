@@ -26,7 +26,6 @@ Multi-site platform monorepo for Kevin Ryan (AI-Native Engineering Consultant). 
 - [Flux CD](https://fluxcd.io) — GitOps deployment
 - [Traefik](https://traefik.io) — Ingress controller (bundled with K3s)
 - [Cloudflare](https://www.cloudflare.com) — DNS, CDN, DDoS protection
-- [Tessl](https://tessl.io) — Agent context and skills management
 
 ## Architecture
 
@@ -57,7 +56,6 @@ Azure Public IP (North Europe)
 
 - [Node.js](https://nodejs.org) (v20 or higher)
 - [pnpm](https://pnpm.io)
-- [Tessl CLI](https://docs.tessl.io) (`npm install -g @tessl/cli`)
 - [yamllint](https://github.com/adrienverge/yamllint), [hadolint](https://github.com/hadolint/hadolint), [tflint](https://github.com/terraform-linters/tflint) — for git hooks
 
 For infrastructure work:
@@ -74,13 +72,6 @@ For infrastructure work:
 git clone https://github.com/DevOpsKev/kevin-ryan-platform.git
 cd kevin-ryan-platform
 pnpm install
-```
-
-### Set up Tessl
-
-```bash
-tessl init --agent claude-code
-tessl install
 ```
 
 ### Run development servers
@@ -106,7 +97,6 @@ pnpm --filter kevinryan-io lint
 ```text
 kevin-ryan-platform/
 ├── .github/workflows/         # CI/CD — one deploy workflow per site + OpenTofu
-├── .tessl/                    # Tessl agent context (managed by Tessl CLI)
 ├── docs/                      # Documentation content (symlinked into docs site)
 ├── infra/                     # OpenTofu — Azure, Cloudflare, GitHub OIDC
 │   ├── bootstrap/             # State storage (applied once)
@@ -129,8 +119,7 @@ kevin-ryan-platform/
 │   └── ai-native-engineer-io/ # Static HTML
 ├── pnpm-workspace.yaml
 ├── AGENTS.md                  # Agent rules and conventions
-├── CLAUDE.md                  # Claude Code instructions
-└── tessl.json                 # Tessl tile manifest
+└── CLAUDE.md                  # Claude Code instructions
 ```
 
 ## Deployment
@@ -294,29 +283,6 @@ The pre-push hook runs `pnpm build` to catch build failures before they reach CI
 - One component per file, max 200 lines
 - All images must have `alt` text
 - All pages must be statically exportable
-
-## Tessl Skills
-
-This project uses [Tessl](https://tessl.io) to manage context and skills for AI coding agents.
-
-| Tile | Version | Purpose |
-|------|---------|---------|
-| `tessl/npm-next` | 16.0.0 | Next.js 16 documentation and API context |
-| `tessl/npm-react` | 19.2.0 | React 19 documentation and API context |
-| `tessl/npm-react-dom` | 19.2.0 | React DOM 19 documentation and API context |
-| `vercel-labs/agent-skills` | e23951b | React and Next.js performance best practices |
-| `tessl/npm-tailwindcss--typography` | 0.5.0 | Tailwind CSS Typography plugin |
-| `tessl/npm-tailwindcss--forms` | 0.5.0 | Tailwind CSS Forms plugin |
-| `secondsky/claude-skills` | 6ebd12c | Aceternity UI animated React components |
-| `microsoft/agent-skills` | — | Microsoft cloud-deploy patterns |
-| `tessl/pypi-azure-mgmt-containerservice` | 39.1.0 | Azure Container Service SDK docs |
-
-```bash
-tessl init --agent claude-code
-tessl install
-# Verify installed tiles
-tessl list
-```
 
 ## License
 

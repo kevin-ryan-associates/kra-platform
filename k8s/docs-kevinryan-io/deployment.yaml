@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: docs-kevinryan-io
-          image: kevinryanacr.azurecr.io/docs-kevinryan-io:c791fa6
+          image: kevinryanacr.azurecr.io/docs-kevinryan-io:e222695
           ports:
             - containerPort: 8080
           livenessProbe:
